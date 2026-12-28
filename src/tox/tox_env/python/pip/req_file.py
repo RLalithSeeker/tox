@@ -126,6 +126,7 @@ class _PythonRequirementsFile(RequirementsFile):
             prefix = "-r " if option == "-r" else f"{option}="
             if value[:1] in {"'", '"'}:
                 return f"{prefix}{value}"
+            value = _TRAILING_COMMENT_RE.sub("", value)
             boundary = _OPTION_END.search(value)
             end = boundary.start() if boundary else len(value)
             operand = value[:end]
